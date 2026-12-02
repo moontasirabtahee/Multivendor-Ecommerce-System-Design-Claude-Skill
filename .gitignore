@@ -1,0 +1,11 @@
+# Local backup of the old V3 package: keep it out of the public repository
+backup-v3-original.zip
+
+# Python caches created when the scripts run
+__pycache__/
+*.pyc
+
+# OS junk the plugin directory rejects
+.DS_Store
+Thumbs.db
+desktop.ini
