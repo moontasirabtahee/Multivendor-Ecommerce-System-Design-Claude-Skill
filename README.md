@@ -74,6 +74,18 @@ Never store credentials, payment details or real customer data in your design do
 
 `evaluations/acceptance-tests.md` contains 32 tests with pass criteria. Run them on every model you plan to use (at least Haiku, Sonnet and Opus), plus a baseline without the skill, and record the results in the table at the end of that file.
 
+## Author's note
+
+I built this skill to make AI-assisted development understandable for the person who owns the business. Instead of letting an AI silently pick an architecture and generate code you cannot explain, the skill walks you through a proper system design: it explains each decision in plain language, you choose, and the reason is recorded. You end up knowing exactly what architecture your website runs on, and you can control how it evolves.
+
+Because every important choice is written down as an Architecture Decision Record and checked against an agreed strategy, the AI works from your recorded decisions rather than its own assumptions. This greatly reduces guessing and hallucinated design choices. It does not eliminate AI error, but it makes errors visible and easy to correct.
+
+The skill is research-based. It was built with Anthropic's [Agent Skills best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) and the [anthropics/skills](https://github.com/anthropics/skills) repository on GitHub, and draws its technical coverage from the [System Design](https://roadmap.sh/system-design) and [DevOps](https://roadmap.sh/devops) roadmaps on roadmap.sh. It follows a staged roadmap (A–L) so that Claude and its specialist agents solve the problem in order, from business discovery to the build plan, instead of jumping straight to code.
+
+This approach has worked well for us. It is my personal experience and opinion, shared openly so others can use and improve it. Feedback and contributions are welcome.
+
+— Moontasir Abtahee
+
 ## Licence
 
 MIT © 2026 Moontasir Abtahee. See [LICENSE](LICENSE).
