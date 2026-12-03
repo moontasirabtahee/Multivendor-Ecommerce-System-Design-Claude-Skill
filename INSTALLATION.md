@@ -75,7 +75,7 @@ Upload the same folder through the Skills API (`/v1/skills`) and use it with the
    ```
 2. Run both scripts' self-checks: `capacity_calc.py --example`, and `validate_dossier.py` on a test dossier.
 3. Run the acceptance tests in `evaluations/` on the models you support.
-4. Tag the release in Git (e.g. `v3.2.0`) so users can tell versions apart.
+4. Add the changes to `CHANGELOG.md`, then tag the release in Git (e.g. `v3.2.1`) so users can tell versions apart.
 
 ## Earlier version
 

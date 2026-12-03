@@ -1,6 +1,23 @@
 # Multi-Vendor eCommerce Architecture — Agent Skill
 
+**Design your marketplace's architecture with Claude, one explained decision at a time, so you always know what you are building.**
+
 An Agent Skill for Claude that designs a multi-vendor e-commerce marketplace **with** you. Claude works as an architecture team: it explains every important choice in plain language, lets you decide, records why, and turns the approved design into a build plan your coding sessions must follow.
+
+## Quick start (Claude Code)
+
+```bash
+git clone https://github.com/moontasirabtahee/Multivendor-Ecommerce-System-Design-Claude-Skill.git
+cp -r Multivendor-Ecommerce-System-Design-Claude-Skill/skills/multivendor-ecommerce-architecture ~/.claude/skills/
+```
+
+Then, in a new Claude Code session:
+
+```text
+/multivendor-ecommerce-architecture We are a UK marketplace for handmade furniture.
+```
+
+Windows, claude.ai and API instructions are in [INSTALLATION.md](INSTALLATION.md). To see what a session produces before installing, open the [worked example](examples/handmade-furniture-marketplace/).
 
 ## Why it exists
 
@@ -25,6 +42,7 @@ skills/
     └── LICENSE
 agents/                               ← OPTIONAL: six specialist subagents for Claude Code
 evaluations/                          ← 32-test acceptance suite
+examples/                             ← a fictional worked example of a design dossier
 project-workspace/architecture/       ← example location for your design dossier
 ```
 
@@ -74,6 +92,10 @@ Never store credentials, payment details or real customer data in your design do
 
 `evaluations/acceptance-tests.md` contains 32 tests with pass criteria. Run them on every model you plan to use (at least Haiku, Sonnet and Opus), plus a baseline without the skill, and record the results in the table at the end of that file.
 
+## Example output
+
+[examples/handmade-furniture-marketplace](examples/handmade-furniture-marketplace/) is a fictional dossier part-way through a session: an approved strategy, seven ADRs (including a deferred decision and a detail batch), a capacity model and a provisional build plan. It passes the validator with no errors.
+
 ## Author's note
 
 I built this skill to make AI-assisted development understandable for the person who owns the business. Instead of letting an AI silently pick an architecture and generate code you cannot explain, the skill walks you through a proper system design: it explains each decision in plain language, you choose, and the reason is recorded. You end up knowing exactly what architecture your website runs on, and you can control how it evolves.
@@ -85,6 +107,10 @@ The skill is research-based. It was built with Anthropic's [Agent Skills best pr
 This approach has worked well for us. It is my personal experience and opinion, shared openly so others can use and improve it. Feedback and contributions are welcome.
 
 — Moontasir Abtahee
+
+## Support the project
+
+If this skill helped you, a ⭐ on GitHub helps others find it. Issues and pull requests are welcome; see [CHANGELOG.md](CHANGELOG.md) for what has changed.
 
 ## Licence
 

@@ -1,0 +1,20 @@
+{
+  "model": "Oak & Thread — launch year",
+  "system_boundary": "Web application behind the CDN; excludes CDN-served images",
+  "inputs": {
+    "sessions_per_day": {"value": 3000, "status": "provisional", "source": "Founder estimate from seller social-media audiences"},
+    "journeys_per_session": {"value": 2, "status": "provisional", "source": "Assumed"},
+    "requests_per_journey": {"value": 15, "status": "provisional", "source": "Assumed"},
+    "peak_to_average_ratio": {"value": 5, "status": "provisional", "source": "Evening and weekend peaks, assumed"},
+    "time_in_system_s": {"value": 0.3, "status": "provisional", "source": "No benchmark yet"},
+    "records_per_day": {"value": 400, "status": "provisional", "source": "Orders, events and ledger entries, assumed"},
+    "avg_record_bytes": {"value": 4096, "status": "provisional", "source": "Assumed"},
+    "retention_days": {"value": 2555, "status": "approved", "source": "7 years, approved by founder for accounting records"},
+    "storage_overhead_factor": {"value": 3, "status": "provisional", "source": "Indexes, replica and backups, assumed"},
+    "avg_response_bytes": {"value": 60000, "status": "provisional", "source": "Assumed"},
+    "cdn_cache_hit_ratio": {"value": 0.85, "status": "provisional", "source": "Assumed"}
+  },
+  "scenarios": {
+    "Christmas peak": {"sessions_per_day": 12000, "peak_to_average_ratio": 8}
+  }
+}
