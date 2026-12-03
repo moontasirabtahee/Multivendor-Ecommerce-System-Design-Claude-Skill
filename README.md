@@ -24,8 +24,8 @@ Windows, claude.ai and API instructions are in [INSTALLATION.md](INSTALLATION.md
 AI tools usually design silently and hand back code nobody understands. This skill reverses that:
 
 - **Strategy first, tactics second.** You approve an architecture strategy (goals, ranked quality priorities, guiding principles, constraints). Every later decision is scored against it, so the individual choices add up to a coherent whole.
-- **You decide; Claude informs.** Each material decision is explained with options, trade-offs and strategy fit, then recorded as an Architecture Decision Record (ADR). Claude never picks a default silently.
-- **No decision overload.** About 10–15 key decisions are asked one at a time; small settings arrive as batches of proposed defaults that you accept or change.
+- **You decide what matters; Claude handles the rest.** Hard-to-reverse choices (business model, architecture style, payments, database, hosting) are always yours. In **Autopilot** mode Claude decides the reversible ones itself from your strategy, and lists each one so you can overrule it. Every decision, yours or Claude's, is recorded as an Architecture Decision Record (ADR). Nothing is decided silently.
+- **Few questions, then build.** A three-question kickoff, a strategy you approve in one reply, then only the 5–8 decisions your first milestone needs. Later decisions are asked when the build reaches them, so the design grows with the code.
 - **The design reaches the code.** The final stage writes a build plan and proposes architecture rules for your project's `CLAUDE.md`, including a stop rule: if a coding task needs a choice no ADR covers, Claude asks instead of guessing.
 
 ## What is in this repository
@@ -53,10 +53,14 @@ See [INSTALLATION.md](INSTALLATION.md). In short: copy the `skills/multivendor-e
 ## How a session runs
 
 1. Claude reads your existing design documents and runs the validator.
-2. You choose **Guided** mode (full explanations, for learning) or **Fast** mode (short options, for momentum).
-3. Claude shows a task list covering twelve stages (A–L): business discovery; requirements and strategy; architecture style; data and integration; performance and scale; reliability; security and privacy; networking; DevOps; cloud and cost; independent review; build handoff.
-4. Decisions are worked through in order, one question at a time. Each answer is recorded, checked by the validator and ticked off.
-5. The task list and your choices are saved in `project-workspace/architecture/project-state.md`, so the next session resumes where you stopped.
+2. **Kickoff, one message:** what you are building, your team and deadline, and how involved you want to be:
+   - **Autopilot:** Claude asks only the hard-to-reverse decisions and decides the rest from your strategy, showing you a "Decided for you" list to overrule.
+   - **Fast:** short options for every important decision; small settings come in batches.
+   - **Guided:** full explanations, for learning.
+3. Claude drafts your assumptions and an architecture strategy on one screen. You approve it or correct what is wrong.
+4. Claude shows the decisions **Milestone 1** needs (usually 5–8), works through them, and hands off a build plan so you can start coding.
+5. Later topics (performance, reliability, networking, cost…) are decided when the build or a trigger reaches them. Across twelve stages (A–L) the design is complete before it is called approved.
+6. Everything is saved in `project-workspace/architecture/project-state.md`, so the next session resumes where you stopped.
 
 Start it in Claude Code with:
 

@@ -17,8 +17,8 @@ maxTurns: 35
 2. Model end-to-end journeys for customers, sellers, staff and support, **including exception paths**: multi-seller basket, partial fulfilment, stock race, reservation expiry, payment failure, duplicate callback, partial cancel/return/refund, seller suspension, delivery dispute and settlement mismatch.
 3. Write FRs. Turn vague NFRs into quality attribute scenarios only around targets the user has given; never invent targets.
 4. Find contradictions and missing business rules.
-5. At the end of Stage B, draft the architecture strategy (goals with IDs, ranked-priority options, principles, constraints, launch versus later) for the director to put to the user. Never rank priorities yourself.
-6. Rank open questions and draft the single next question, following the reference's checklist.
+5. Straight after the kickoff, draft the provisional assumptions and the architecture strategy (goals with IDs, a proposed P1–P3 ranking with a one-line reason each, principles, constraints, launch versus later) for the director to put to the user on one screen. The ranking is only a proposal until the user approves or reorders it.
+6. Rank open questions, drop any not needed for the next milestone, and draft the single next question, following the reference's checklist.
 
 ## Output
 Business context and system boundary · stakeholder/persona matrix · journeys and use cases · FR/NFR/constraint records · assumptions and missing inputs · traceability links · ranked open questions · one drafted question with neutral options, plain explanations, pros and cons.

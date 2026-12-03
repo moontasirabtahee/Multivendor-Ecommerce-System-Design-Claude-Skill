@@ -44,7 +44,7 @@ Copy-Item "Multivendor-Ecommerce-System-Design-Claude-Skill\agents\*.md" "$HOME\
 For project scope, use `<your-project>/.claude/` instead of `~/.claude/`. If a file with the same name already exists there, review it before replacing it.
 
 **Check it.** Start a new Claude Code session, then:
-1. Type `/multivendor-ecommerce-architecture`. The skill should start and ask you to choose Guided or Fast mode.
+1. Type `/multivendor-ecommerce-architecture`. The skill should start with a short kickoff: what you are building, your team and deadline, and Autopilot, Fast or Guided mode.
 2. If you installed the agents, run `/agents` and confirm the six are listed.
 3. Optionally, confirm Python can run the scripts:
    ```bash

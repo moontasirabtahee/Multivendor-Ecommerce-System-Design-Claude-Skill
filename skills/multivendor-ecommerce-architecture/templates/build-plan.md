@@ -3,6 +3,7 @@
 - Status: Draft / Provisional — decisions outstanding / Approved by user
 - Based on decision register as of:
 - Open decisions (if provisional):
+- Current milestone (detailed below; later milestones are listed by name only until their decisions are made):
 
 ## Milestone 1 — Walking skeleton
 - Goal: one seller lists one product, one customer buys it, the seller is notified

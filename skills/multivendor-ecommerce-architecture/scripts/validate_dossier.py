@@ -13,6 +13,9 @@ Checks
   CHOICE      a selected/authorised ADR records the user's selection
   STRATEGY    once the strategy is approved, every selected/authorised ADR cites a goal (G-NN)
               in its 'Strategy fit' section, or is marked 'Pre-strategy'
+  DELEGATION  a decision Claude made under a standing delegation (SD-NN) is a two-way door,
+              not Foundational, made after the strategy was approved, under a delegation
+              recorded as Active in project-state.md
   DRIFT       an ADR file and the register disagree on status
   REF         ADR/FR/NFR/QAS/G IDs referenced anywhere are defined somewhere
   BASELINE    project is not "Approved by user" while a foundational decision is open
@@ -44,6 +47,7 @@ COST_LABELS = ["Provider quote", "Public list-price estimate", "Modelled estimat
 ID_RE = re.compile(r"\b(ADR|FR|NFR|QAS|G)-(\d+)\b")
 COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 GOAL_RE = re.compile(r"\bG-\d+\b")
+SD_RE = re.compile(r"\bSD-\d+\b")
 MONEY_RE = re.compile(r"(?:[£$€]\s?\d|\b(?:GBP|USD|EUR)\s?\d|\d\s?(?:GBP|USD|EUR)\b)")
 SECRET_PATTERNS = [
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "private key block"),
@@ -149,6 +153,12 @@ def main(argv: list[str]) -> int:
     strategy_approved = charter.exists() and bool(re.search(
         r"Strategy status\s*:\s*Approved by user\s*$",
         charter.read_text(encoding="utf-8", errors="replace"), re.M))
+    state_file = root / "project-state.md"
+    active_sd: set[str] = set()
+    if state_file.exists():
+        for line in read_lines(state_file):
+            if line.lstrip().startswith("|") and re.search(r"\|\s*Active\s*\|", line):
+                active_sd.update(SD_RE.findall(line))
     register_status: dict[str, tuple[str, int]] = {}
     foundational_open: list[str] = []
 
@@ -207,6 +217,29 @@ def main(argv: list[str]) -> int:
             if not sect or not sect.group(1).strip():
                 rep.error("CHOICE", adr, ln, f"status is {status!r} but the 'User's explicit selection or "
                           "authorisation' section is empty; record what the user actually said")
+            sel_text = COMMENT_RE.sub("", sect.group(1)) if sect else ""
+            sds = SD_RE.findall(sel_text)
+            if sds or "decided by claude" in sel_text.lower():
+                head = COMMENT_RE.sub("", body.split("\n## ", 1)[0]).lower()
+                level = re.search(r"decision level\s*:\s*(.*)", head)
+                rev = re.search(r"reversibility\s*:\s*(.*)", head)
+                if level and "foundational" in level.group(1):
+                    rep.error("DELEGATION", adr, ln, "a Foundational decision was decided by Claude; "
+                              "one-way doors must be chosen by the user")
+                if rev and "one-way" in rev.group(1) and "two-way" not in rev.group(1):
+                    rep.error("DELEGATION", adr, ln, "a one-way-door decision was decided by Claude; ask the user")
+                elif not rev or "two-way" not in rev.group(1):
+                    rep.error("DELEGATION", adr, ln, "decided by Claude, so the ADR must say "
+                              "'Reversibility: Two-way door'")
+                if not sds:
+                    rep.error("DELEGATION", adr, ln, "decided by Claude without citing a standing delegation (SD-NN)")
+                for sd in sds:
+                    if sd not in active_sd:
+                        rep.error("DELEGATION", adr, ln, f"{sd} is not recorded as Active under "
+                                  "'Standing delegations' in project-state.md")
+                if not strategy_approved:
+                    rep.error("DELEGATION", adr, ln, "decided by Claude before the strategy was approved; "
+                              "delegated decisions are chosen by the approved strategy")
             if strategy_approved:
                 fit = re.search(r"##\s*Strategy fit\s*\n(.*?)(?=\n##\s|\Z)", body, re.S)
                 fit_text = COMMENT_RE.sub("", fit.group(1)) if fit else ""

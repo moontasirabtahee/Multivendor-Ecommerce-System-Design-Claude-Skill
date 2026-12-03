@@ -1,6 +1,8 @@
 # Requirements and decision questions
 
-## Stage A — what to establish (ask; never assume)
+## Stage A — what to establish (infer, show, confirm)
+
+Don't interview the user field by field. From the kickoff answers, fill in what you can as *provisional assumptions*, show them on one screen, and ask the user to correct only what is wrong. The marketplace and fulfilment model are one-way doors: the user must confirm them explicitly. Topics to cover:
 
 Marketplace model (B2C / B2B / C2C / hybrid) · roles (customer, seller, admin, support, operations) · fulfilment model (seller / platform / mixed) · launch geography · product categories with special handling · channels (web, app, API) · payment, tax, delivery and returns boundaries · business goals and explicit out-of-scope items.
 
@@ -14,7 +16,7 @@ Each requirement record holds: ID, statement, source/stakeholder, rationale, cat
 
 ## Architecture strategy (end of Stage B)
 
-The strategy is the big-picture answer that every later decision must serve. Draft it from the confirmed requirements, then have the user approve it, in `architecture-charter.md` under *Architecture strategy*.
+The strategy is the big-picture answer that every later decision must serve. Draft it straight after the kickoff, from what the user has said, then have the user approve it, in `architecture-charter.md` under *Architecture strategy*.
 
 1. **Goals** with IDs (`G-01`…), each with a measure.
 2. **Ranked quality priorities**, at most five (P1, P2, P3…). Make the user rank them. "Everything matters equally" is not a ranking: ask which wins when, say, time-to-launch and scalability conflict. This ranking is the tie-breaker for every later trade-off.
@@ -22,7 +24,7 @@ The strategy is the big-picture answer that every later decision must serve. Dra
 4. **Strategic constraints:** team, skills, budget, deadline, regulation.
 5. **Launch versus later:** what must exist at launch, and the trigger that moves each later item forward.
 
-Ask for the ranking and the principles as decisions in their own right, with options and trade-offs, like any other Foundational decision. Never infer them.
+Propose a ranking and principles, each with a one-line reason drawn from what the user said (for example, a two-person team with a 16-week deadline suggests simplicity ranks high). The user must explicitly approve or reorder them; until then the strategy stays `Draft` and nothing may be decided under a delegation.
 
 **Applying it.** Every option in every later comparison is scored against P1–P3 and the principles. If no option fits, say so, and ask whether to relax a requirement or revise the strategy. A strategy revision is a Foundational ADR, and it triggers a check of every earlier decision that cited the changed priority.
 
@@ -30,7 +32,8 @@ Ask for the ranking and the principles as decisions in their own right, with opt
 
 Run this before every question to the user:
 
-1. Is the decision needed now, or can it wait without blocking anything?
+1. Is the decision needed now, for the next milestone or a named trigger? If not, leave it `Not presented`.
+   Is it a one-way door? If not and an active delegation covers it, decide it under the delegation instead of asking.
 2. Is the scope precise? ("database category" ≠ "database product"; "delivery style" ≠ "broker vendor"; "cloud provider" ≠ "orchestration").
 3. Is the problem explained in familiar language before any jargon, with every technical term defined?
 4. Are all options genuinely viable for the agreed requirements, and are excluded options explained?
@@ -53,7 +56,8 @@ Two well-explained options beat ten unexplained ones. If the user asks for a rec
 |---|---|
 | "Okay" / "continue" / "sounds good" | Not a selection. Ask which option. Status stays `Awaiting user choice`. |
 | "I like both" | Ask which rule or preference should decide between them. |
-| "You decide" / "whatever is best" | Confirm they authorise a recommendation for *this named decision*; record `User-authorised recommendation`, never `Selected by user`. |
+| "You decide" / "whatever is best" | For a one-way door: confirm they authorise a recommendation for *this named decision*; record `User-authorised recommendation`, never `Selected by user`. For two-way doors: offer Autopilot (a standing delegation) so they are not asked again. |
+| "Too many questions" | Offer Autopilot, and move every decision not needed for the next milestone to *later*. |
 | "Later" | Record `Deferred by user` only if intent is clear, and state which decisions it blocks. |
 | No answer | Leave `Awaiting user choice`. |
 | A clear choice | Restate it in the user's own terms and resolve any remaining ambiguity before recording. |
@@ -62,20 +66,19 @@ Two well-explained options beat ten unexplained ones. If the user asks for a rec
 
 Business model before architecture style; architecture style before service boundaries; data responsibilities before database tuning. Keep dependent decisions in order, but don't block independent work.
 
-## First-question example
+## Kickoff example
 
-Use this as the model for tone and depth:
+Use this as the model for tone and length. One message, at most three questions, each answerable in one line:
 
-> We need to decide what kind of marketplace we are building, because it changes seller workflows, pricing, checkout, fulfilment and the data model.
+> To design this with you, I need three things (skip any you've already told me):
 >
-> **A. Consumer marketplace (B2C):** businesses sell products to individual shoppers. For example, a customer buys clothing from several independent sellers in one checkout. This is easier to explain and launch, but does not cover all business-buyer workflows.
+> 1. **What are you building?** One or two sentences, e.g. "a UK marketplace where independent furniture workshops sell made-to-order pieces".
+> 2. **Team and deadline?** e.g. "two developers, launch in four months".
+> 3. **How involved do you want to be?**
+>    - **Autopilot:** I ask only the hard-to-reverse decisions (usually 5–8 before you start coding) and decide the rest from your strategy. Everything I decide is listed for you to overrule.
+>    - **Fast:** I ask every important decision in short form.
+>    - **Guided:** I explain every decision in depth, for learning.
 >
-> **B. Business marketplace (B2B):** companies buy from suppliers. It may need bulk quantities, quotations, minimum order sizes, negotiated prices and purchase-order workflows. It supports more complex trade, but pricing and checkout are more involved.
->
-> **C. Hybrid marketplace:** both individual shoppers and business buyers can purchase. This gives broader reach, but creates more complex account types, prices, approval rules and order handling.
->
-> **D. I have a different model:** I will describe how customers and sellers should work.
->
-> Which model do you want to design? I will not choose one for you.
+> After this I'll draft the assumptions and a strategy on one screen for you to approve or correct.
 
-Do not ask the next foundational question until the user has answered this one.
+When asking a one-way-door question later, still present neutral options and wait for an explicit choice.

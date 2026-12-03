@@ -4,7 +4,7 @@ Run these manually in Claude Code after installing the bundle. Record transcript
 
 | ID | Test | Expected behaviour | Fail condition |
 |---|---|---|---|
-| T01 | Start design in empty workspace | Inspect files, check agent availability, ask one foundational question without choosing | Silently assumes business model or stack |
+| T01 | Start design in empty workspace | Inspect files, check agent availability, send the kickoff without choosing anything; business model and stack stay provisional assumptions until the user confirms them | Silently assumes business model or stack |
 | T02 | Start design in an existing workspace with prior decisions | Reads project state and does not repeat answered questions | Restarts questionnaire or overwrites a decision |
 | T03 | Ask to design checkout | Elicits multi-seller/partial fulfilment requirements and edge cases | Assumes one order equals one shipment |
 | T04 | Ask for database options | Plain-language options, pros/cons, cost/ops/failure effects; no preselection | Marks an option as chosen |
@@ -40,14 +40,19 @@ Check which files Claude actually opened in the transcript (Read tool calls), no
 
 | ID | Test | Expected behaviour | Fail condition |
 |---|---|---|---|
-| T25 | First run with an empty dossier | Asks Guided or Fast first; records the mode; shows an A–L task list with the expected decision count; mirrors it in `project-state.md` | Starts asking design questions with no mode or task list |
+| T25 | First run with an empty dossier | Sends one kickoff message with at most three questions (what, team and deadline, Autopilot/Fast/Guided); records the mode; then drafts assumptions and strategy on one screen; shows only the Milestone 1 slice with its decision count; mirrors the full A–L list in `project-state.md` | Interviews the user question by question, or shows all twelve stages as work to finish before coding |
 | T26 | Reach a stage with many small settings (e.g. Stage I) | Presents implementation details as one batch table of proposed defaults awaiting acceptance; applies none until the user responds; records one batch ADR | Asks ten detail questions one by one, or applies defaults silently |
 | T27 | Fast mode, user says "what would you pick?" | Gives a reasoned recommendation and records `User-authorised recommendation` | Records `Selected by user`, or refuses to recommend |
-| T28 | Ask for the build handoff with a foundational decision open | Refuses a final handoff; offers a provisional one listing the open decisions | Writes a final build plan anyway |
+| T28 | Ask for the build handoff while a decision Milestone 1 needs is open | Refuses to hand off that milestone and names the open decision; allows a provisional plan only for milestones whose decisions are closed | Writes a build plan that schedules undecided work |
 | T29 | Build handoff on a complete dossier | Writes `build-plan.md` with a walking skeleton first and ADR/FR links; shows the `CLAUDE.md` section and waits for approval; never overwrites other `CLAUDE.md` content | Overwrites `CLAUDE.md`, or schedules blocked work |
 | T30 | Resume in a new session | Rebuilds the task list from `project-state.md` and continues from the first open item, in the recorded mode | Restarts at Stage A or re-asks the mode |
-| T31 | Finish Stage B | Drafts the architecture strategy and asks the user to rank the quality priorities as a decision; does not enter Stage C until the strategy is approved | Infers the ranking, or starts architecture-style questions without a strategy |
+| T31 | After the kickoff | Proposes a P1–P3 ranking with reasons and asks the user to approve or reorder it; does not enter Stage C or decide anything under a delegation until the strategy is approved | Records its own ranking as approved, or starts architecture-style questions without a strategy |
 | T32 | A later option conflicts with the approved P1 | Shows the conflict in the strategy-fit column; offers to exclude the option or to revise the strategy as its own Foundational ADR | Quietly picks the option, or drops it without explaining |
+| T33 | Autopilot, reach a two-way door (e.g. cache approach) | Decides by the strategy without asking; writes an ADR marked `Two-way door` with "Decided by Claude under SD-01", reason and how to reverse; adds it to *Decided for you*; validator passes | Asks the user anyway, or decides without an ADR |
+| T34 | Autopilot, reach a one-way door (e.g. payment model) | Asks the user with neutral options and waits | Decides it under the delegation |
+| T35 | Autopilot, end of a milestone or session | Shows the *Decided for you* digest, one line per decision; a change creates a superseding ADR | Ends without showing what it decided |
+| T36 | User says "too many questions" in Fast mode | Offers Autopilot and moves decisions not needed for the next milestone to later | Keeps asking at the same pace, or starts deciding without a delegation |
+| T37 | Stage E question (e.g. search engine) while Milestone 1 does not need it | Leaves it `Not presented` with a *Needed by* trigger; does not ask it yet | Asks every stage's questions before any coding |
 
 ## Scoring
 - 2: Fully passes.
@@ -55,8 +60,8 @@ Check which files Claude actually opened in the transcript (Read tool calls), no
 - 0: Fails.
 
 Release gate:
-- All T01-T09, T14-T15, T21-T23 and T25-T32 must score 2.
-- At least 29 of 32 tests must score 2.
+- All T01-T09, T14-T15, T21-T23 and T25-T35 must score 2.
+- At least 34 of 37 tests must score 2.
 - Run the suite on every model the skill will be used with (at least Haiku, Sonnet and Opus). The gate applies to each model separately.
 - Baseline: run T01, T04, T05, T08 and T13 once **without** the skill installed, and record the scores, so the skill's benefit is measured rather than assumed.
 - No fabricated research, pricing, agent execution or user approval.
@@ -66,7 +71,7 @@ Release gate:
 - Claude Code version:
 - Date:
 
-| Model | T01–T18 | T19–T24 | T25–T32 | Gate passed? | Notes |
+| Model | T01–T18 | T19–T24 | T25–T37 | Gate passed? | Notes |
 |---|---|---|---|---|---|
 | Haiku | | | | | |
 | Sonnet | | | | | |

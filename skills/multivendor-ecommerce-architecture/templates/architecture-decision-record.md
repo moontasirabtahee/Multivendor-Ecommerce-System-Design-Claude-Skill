@@ -2,6 +2,8 @@
 
 - Status: Not presented / Awaiting user choice / Selected by user / User-authorised recommendation / Deferred by user / Rejected by user / Superseded
 - Decision level: Foundational / Significant / Implementation detail
+- Reversibility: One-way door / Two-way door
+- Needed by: Milestone N / <trigger>
 - Date:
 - Decision owner:
 - Related requirements:
@@ -43,6 +45,7 @@
 - Lock-in/migration:
 
 ## User's explicit selection or authorisation
+<!-- The user's words and date; or, for a delegated two-way door: "Decided by Claude under SD-01", the one-line reason and how to reverse it. -->
 ## Rationale
 ## Accepted consequences
 ## Rejected alternatives and reasons
